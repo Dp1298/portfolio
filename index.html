@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dylan Porter Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one letter-proportioned sheet per project. Name header, light-blue banner, three context images,
+   What / How / Results columns, then one image each for the two test rigs with short captions. */
+:root {
+  --bg: #e9eef4;
+  --sheet: #ffffff;
+  --fg: #14212f;
+  --muted: #55657a;
+  --navy: #1e3d63;
+  --banner: #dcebf8;
+  --banner-fg: #1e3d63;
+  --accent: #0b8a86;
+  --line: #d3dde8;
+  --fig-bg: #ffffff;
+  --flag-bg: #fff4d6;
+  --flag-fg: #6b4e00;
+  --display: "Archivo", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a1119; --sheet: #15202d; --fg: #e8eef5; --muted: #9aabbf; --navy: #9cc3ee;
+    --banner: #1b3350; --banner-fg: #dcebf8; --accent: #3cc7c0; --line: #28384a; --fig-bg: #ffffff;
+    --flag-bg: #3a2f10; --flag-fg: #f3d98a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a1119; --sheet: #15202d; --fg: #e8eef5; --muted: #9aabbf; --navy: #9cc3ee;
+  --banner: #1b3350; --banner-fg: #dcebf8; --accent: #3cc7c0; --line: #28384a; --fig-bg: #ffffff;
+  --flag-bg: #3a2f10; --flag-fg: #f3d98a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 13.5px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 40px;
+}
+.sheet { max-width: 920px; margin-inline: auto; background: var(--sheet); border-radius: 4px; padding: 28px 32px 24px; box-shadow: 0 1px 2px rgba(10,30,60,.12), 0 8px 28px rgba(10,30,60,.1); }
+@media (max-width: 640px) { .sheet { padding: 18px 16px; } }
+
+/* Header */
+.site-head { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; padding-bottom: 14px; }
+.name-block { flex: 1 1 380px; min-width: 0; }
+.name { font-family: var(--display); font-weight: 900; font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1; letter-spacing: .01em; text-transform: uppercase; margin: 0; }
+.tagline { margin: 8px 0 0; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: .72rem; color: var(--navy); }
+.contact { display: grid; gap: 4px; padding-left: 22px; border-left: 2px solid var(--line); font-size: .8rem; font-weight: 500; color: var(--muted); }
+.contact span { display: flex; gap: 8px; align-items: center; }
+.contact i { font-style: normal; display: inline-grid; place-items: center; min-width: 24px; height: 18px; border-radius: 4px; background: var(--navy); color: var(--sheet); font-size: .6rem; font-weight: 700; }
+@media (max-width: 640px) { .contact { padding-left: 0; border-left: 0; border-top: 2px solid var(--line); padding-top: 12px; width: 100%; } }
+
+/* Banner */
+.banner { background: var(--banner); color: var(--banner-fg); border-radius: 5px; padding: 9px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px 18px; flex-wrap: wrap; }
+.banner h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(1rem, 2.6vw, 1.35rem); letter-spacing: .02em; text-transform: uppercase; text-wrap: balance; }
+.banner h1 span { font-weight: 500; opacity: .85; }
+.logos { display: flex; gap: 6px; align-items: center; }
+.logos span { background: #fff; border-radius: 5px; padding: 4px 8px; display: grid; place-items: center; }
+.logos img { height: 22px; width: auto; display: block; }
+.meta { margin: 8px 2px 0; color: var(--muted); font-size: .75rem; }
+.meta b { color: var(--fg); font-weight: 600; }
+
+/* Figures */
+.row { display: grid; gap: 12px; margin-top: 12px; }
+.r3 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.r2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+figure { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.fig { background: var(--fig-bg); border: 1px solid var(--line); border-radius: 5px; height: 215px; padding: 8px; overflow: hidden; }
+.fig.rig { height: 285px; }
+.fig img { display: block; width: 100%; height: 100%; object-fit: contain; }
+figcaption { font-size: .72rem; color: var(--muted); line-height: 1.35; }
+figcaption b { color: var(--fg); font-weight: 600; }
+
+/* Text columns */
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 16px; }
+.col { min-width: 0; }
+.col h3 { margin: 0 0 6px; font-family: var(--display); font-weight: 800; font-size: .85rem; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.col ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; }
+.col li::marker { color: var(--accent); }
+.col strong { font-weight: 650; }
+.flag { font-family: var(--body); font-size: .62rem; font-weight: 600; letter-spacing: 0; text-transform: none; background: var(--flag-bg); color: var(--flag-fg); border: 1px dashed currentColor; border-radius: 999px; padding: 1px 8px; }
+
+/* Rig section */
+.band { margin-top: 18px; background: var(--banner); color: var(--banner-fg); border-radius: 5px; padding: 6px 14px; font-family: var(--display); font-weight: 800; font-size: .9rem; letter-spacing: .03em; text-transform: uppercase; }
+.rig-text { margin: 0; padding-left: 1.1em; display: grid; gap: 3px; font-size: .78rem; color: var(--fg); }
+.rig-text li::marker { color: var(--accent); }
+.rig-title { font-family: var(--display); font-weight: 800; font-size: .82rem; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); margin: 0 0 3px; }
+.tools { margin: 14px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: .74rem; color: var(--muted); }
+.tools b { color: var(--fg); font-weight: 600; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <header class="site-head">
+    <div class="name-block">
+      <h1 class="name">Dylan Porter</h1>
+      <p class="tagline">Biomedical Engineering at Messiah University</p>
+    </div>
+    <div class="contact" aria-label="Contact information">
+      <span><i>@</i>your.email@messiah.edu</span>
+      <span><i>in</i>linkedin.com/in/your-name</span>
+      <span><i>ph</i>(000) 000-0000</span>
+    </div>
+  </header>
+
+  <article>
+    <div class="banner">
+      <h1>Pediatric Prosthetic Knee <span>· LIMBS International</span></h1>
+      <div class="logos" aria-label="Project partners">
+        <span><img src="img/logo-collaboratory.png" alt="The Collaboratory at Messiah University"></span>
+        <span><img src="img/logo-limbs.png" alt="LIMBS International"></span>
+        <span><img src="img/logo-pk.png" alt="Pediatric Knee team"></span>
+      </div>
+    </div>
+    <p class="meta"><b>Collaboratory client project</b> · Team of 11 · My focus: test rigs and validation · In progress, ends spring 2027</p>
+
+    <div class="row r3">
+      <figure>
+        <div class="fig"><img src="img/knee-solidworks.png" alt="SolidWorks model of the scaled pediatric knee"></div>
+        <figcaption><b>Scaled knee</b> modeled in SolidWorks</figcaption>
+      </figure>
+      <figure>
+        <div class="fig"><img src="img/knee-exploded.png" alt="Exploded assembly view of the pediatric knee"></div>
+        <figcaption><b>Assembly</b> of printed and machined parts</figcaption>
+      </figure>
+      <figure>
+        <div class="fig"><img src="img/knee-prototype.png" alt="Photo of the first pediatric knee prototype"></div>
+        <figcaption><b>First prototype</b> (MJF 3D print)</figcaption>
+      </figure>
+    </div>
+
+    <div class="cols">
+      <div class="col">
+        <h3>What?</h3>
+        <ul>
+          <li>Scale LIMBS' adult prosthetic knee to <strong>⅔ size</strong> for children in the developing world</li>
+          <li>Prove it meets <strong>ISO 10328:2016</strong>: 2 million cycles and over 2,580 N static load</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>How? <span class="flag">Draft: confirm your tasks</span></h3>
+        <ul>
+          <li>Rebuilt the <strong>cyclic rig</strong> with a pneumatic cylinder and an <strong>Arduino</strong> cycle counter</li>
+          <li>Designed 22-mm pediatric limbs in <strong>SolidWorks</strong> and programmed <strong>MTS TestWare</strong></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Results</h3>
+        <ul>
+          <li>Cylinder needs about <strong>25 lb</strong> of force vs. <strong>88.6 lb</strong> available</li>
+          <li>Static program validated on an adult knee and a pediatric-scale block</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="band">Test rigs</div>
+    <div class="row r2">
+      <figure>
+        <div class="fig rig"><img src="img/cyclic-rig.png" alt="Annotated model of the redesigned cyclic testing rig"></div>
+        <p class="rig-title">Cyclic rig</p>
+        <ul class="rig-text">
+          <li>Pneumatic cylinder replaced a 90 V DC motor</li>
+          <li>Hall-effect sensor counts toward 2,000,000 cycles</li>
+        </ul>
+      </figure>
+      <figure>
+        <div class="fig rig"><img src="img/static-rig.png" alt="Annotated static testing rig with a knee mounted between upper and lower limbs"></div>
+        <p class="rig-title">Static rig</p>
+        <ul class="rig-text">
+          <li>Runs in the MTS compression tester</li>
+          <li>Adjustable offsets, scaled to ⅔ for the pediatric knee</li>
+        </ul>
+      </figure>
+    </div>
+
+    <p class="tools"><b>Tools:</b> SolidWorks · Machining (lathe, mill) · Arduino · KiCad · MTS TestWare · Pneumatics</p>
+  </article>
+</div>
+
+</body>
+</html>
