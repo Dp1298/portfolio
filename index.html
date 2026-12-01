@@ -100,6 +100,10 @@ figcaption b { color: var(--fg); font-weight: 600; }
 @media (max-width: 640px) { .split { grid-template-columns: 1fr; } }
 .split .fig { height: 340px; }
 .row.big .fig { height: 250px; }
+.row.bio { grid-template-columns: minmax(0, .55fr) minmax(0, 1fr) minmax(0, 1fr); }
+.row.bio .fig { height: 270px; }
+.row.charts .fig { height: 230px; }
+@media (max-width: 640px) { .row.bio { grid-template-columns: 1fr; } }
 .sheet + .sheet { margin-top: 28px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
@@ -274,6 +278,89 @@ figcaption b { color: var(--fg); font-weight: 600; }
   </article>
 </div>
 
+
+
+<div class="sheet" id="gait">
+  <header class="site-head">
+    <div class="name-block">
+      <h1 class="name">Dylan Porter</h1>
+      <p class="tagline">Biomedical Engineering at Messiah University</p>
+    </div>
+    <div class="contact" aria-label="Contact information">
+      <span><i>@</i>dyl05@comcast.net</span>
+      <span><i>in</i><a href="https://www.linkedin.com/in/dylan-porter-378272352">linkedin.com/in/dylan-porter-378272352</a></span>
+      <span><i>ph</i>(717) 875-8123</span>
+    </div>
+  </header>
+
+  <article>
+    <div class="banner">
+      <h1>Texting While Walking <span>· Gait Analysis with Motion Capture</span></h1>
+      <div class="logos" aria-label="Institution">
+        <span><img src="img/logo-messiah.png" alt="Messiah University"></span>
+      </div>
+    </div>
+    <p class="meta"><b>Biomechanics course project</b> · Team of 4 · 16 participants · Faculty advisor: Dr. Tan</p>
+
+    <div class="row r3 bio">
+      <figure>
+        <div class="fig"><img src="img/bio-photo.jpg" alt="Participant walking while texting, wearing motion capture markers on the body and legs"></div>
+        <figcaption><b>Participant</b> texting with markers</figcaption>
+      </figure>
+      <figure>
+        <div class="fig"><img src="img/bio-stride-length.png" alt="Bar chart of mean stride length, baseline versus texting"></div>
+        <figcaption><b>Stride length</b> fell from 1.13 m to 1.07 m (p = 0.008)</figcaption>
+      </figure>
+      <figure>
+        <div class="fig"><img src="img/bio-sway-amp.png" alt="Box plot of trunk sway amplitude, baseline versus texting"></div>
+        <figcaption><b>Trunk sway amplitude</b> increased (p = 0.005)</figcaption>
+      </figure>
+    </div>
+
+    <div class="cols">
+      <div class="col">
+        <h3>What?</h3>
+        <ul>
+          <li>Test how <strong>texting while walking</strong> changes gait in college students</li>
+          <li>Hypothesis: slower walking, shorter strides and more trunk sway</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>How?</h3>
+        <ul>
+          <li>Tracked <strong>16 students</strong> with <strong>OptiTrack</strong> motion capture and a 39-marker set</li>
+          <li>Compared walking with and without texting using <strong>paired t-tests</strong></li>
+          <li>Presented the stride time and stride length results</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Results</h3>
+        <ul>
+          <li>Texting gave <strong>shorter strides</strong>, <strong>slower walking</strong> and <strong>more sway</strong></li>
+          <li>Pattern points to a more cautious, less stable gait</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="band">Other measures</div>
+    <div class="row r3 charts">
+      <figure>
+        <div class="fig"><img src="img/bio-stride-time.png" alt="Bar chart of mean stride time, baseline versus texting"></div>
+        <figcaption><b>Stride time</b> 1.18 s vs 1.19 s, no significant change (p = 0.67)</figcaption>
+      </figure>
+      <figure>
+        <div class="fig"><img src="img/bio-speed.png" alt="Box plot of walking speed, baseline versus texting"></div>
+        <figcaption><b>Walking speed</b> fell from 1.08 to 0.98 m/s (p = 0.022)</figcaption>
+      </figure>
+      <figure>
+        <div class="fig"><img src="img/bio-sway-freq.png" alt="Box plot of trunk sway frequency, baseline versus texting"></div>
+        <figcaption><b>Sway frequency</b> no significant change (p = 0.19)</figcaption>
+      </figure>
+    </div>
+
+    <p class="tools"><b>Tools:</b> OptiTrack Motive · Motion capture marker set · MATLAB · Excel · Statistical analysis (paired t-test, α = 0.05)</p>
+  </article>
+</div>
 
 </body>
 </html>
