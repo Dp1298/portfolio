@@ -104,6 +104,10 @@ figcaption b { color: var(--fg); font-weight: 600; }
 .row.bio .fig { height: 270px; }
 .row.charts .fig { height: 230px; }
 @media (max-width: 640px) { .row.bio { grid-template-columns: 1fr; } }
+.row.crutch { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.35fr) minmax(0, .5fr); }
+.row.crutch .fig { height: 230px; }
+.row.pair .fig { height: 270px; }
+@media (max-width: 640px) { .row.crutch { grid-template-columns: 1fr; } }
 .sheet + .sheet { margin-top: 28px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
@@ -359,6 +363,92 @@ figcaption b { color: var(--fg); font-weight: 600; }
     </div>
 
     <p class="tools"><b>Tools:</b> OptiTrack Motive · Motion capture marker set · MATLAB · Excel · Statistical analysis (paired t-test, α = 0.05)</p>
+  </article>
+</div>
+
+
+<div class="sheet" id="crutch">
+  <header class="site-head">
+    <div class="name-block">
+      <h1 class="name">Dylan Porter</h1>
+      <p class="tagline">Biomedical Engineering at Messiah University</p>
+    </div>
+    <div class="contact" aria-label="Contact information">
+      <span><i>@</i>dyl05@comcast.net</span>
+      <span><i>in</i><a href="https://www.linkedin.com/in/dylan-porter-378272352">linkedin.com/in/dylan-porter-378272352</a></span>
+      <span><i>ph</i>(717) 875-8123</span>
+    </div>
+  </header>
+
+  <article>
+    <div class="banner">
+      <h1>Adjustable Crutch Integration System</h1>
+      <div class="logos" aria-label="Project partners">
+        <span><img src="img/logo-messiah.png" alt="Messiah University"></span>
+      </div>
+    </div>
+    <p class="meta"><b>Project management project</b> · Team of 4 · Spring 2025 · Client: Dr. Ryan Farris, Messiah University</p>
+
+    <div class="row r3 crutch">
+      <figure>
+        <div class="fig"><img src="img/crutch-locking.png" alt="Diagram of the locked and unlocked tooth positions and the crutch handle"></div>
+        <figcaption><b>How it works.</b> A crimp on a wire expands or releases the teeth</figcaption>
+      </figure>
+      <figure>
+        <div class="fig"><img src="img/crutch-inner.png" alt="Annotated comparison of the mid-semester and current inner tube designs"></div>
+        <figcaption><b>Inner tube,</b> redesigned from round to square for machining</figcaption>
+      </figure>
+      <figure>
+        <div class="fig"><img src="img/crutch-machined.png" alt="Machined aluminum toothed sleeve and inner tube"></div>
+        <figcaption><b>Machined</b> parts</figcaption>
+      </figure>
+    </div>
+
+    <div class="cols">
+      <div class="col">
+        <h3>What?</h3>
+        <ul>
+          <li>Let crutch users adjust their height <strong>with one hand</strong>, while walking</li>
+          <li>Adjust <strong>7 inches</strong>, hold <strong>300 lb</strong>, and be machinable in house</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>How?</h3>
+        <ul>
+          <li>Documented the <strong>internal mechanisms</strong> of the expansion design: inner tube, crimp and O-rings</li>
+          <li>Helped redesign the inner tube and toothed sleeve so they could be <strong>machined</strong> in metal</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Results</h3>
+        <ul>
+          <li>Machined prototype showed <strong>adequate strength</strong></li>
+          <li>3 of 5 goals complete, final adjustment system 75%, 1,000-cycle test just begun</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="band">Toothed sleeve and testing</div>
+    <div class="row r2 pair">
+      <figure>
+        <div class="fig"><img src="img/crutch-sleeve.png" alt="Annotated comparison of the mid-semester and current toothed sleeve designs"></div>
+        <p class="rig-title">Toothed sleeve</p>
+        <ul class="rig-text">
+          <li>Rectangular internal geometry, so it can be machined</li>
+          <li>Shorter top tooth and rounded corners</li>
+        </ul>
+      </figure>
+      <figure>
+        <div class="fig"><img src="img/crutch-testing.png" alt="Inner tube and crutch leg with the crimp holes circled"></div>
+        <p class="rig-title">Testing</p>
+        <ul class="rig-text">
+          <li>Found a weak, misaligned crimp spring</li>
+          <li>Next: stiffer crimp spring and preventing rotation</li>
+        </ul>
+      </figure>
+    </div>
+
+    <p class="tools"><b>Tools:</b> SolidWorks · 3D-printed prototypes · CNC machined aluminum parts · Design iteration and testing</p>
   </article>
 </div>
 
