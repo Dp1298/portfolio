@@ -96,6 +96,10 @@ figcaption b { color: var(--fg); font-weight: 600; }
 .rig-title { font-family: var(--display); font-weight: 800; font-size: .82rem; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); margin: 0 0 3px; }
 .tools { margin: 14px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: .74rem; color: var(--muted); }
 .tools b { color: var(--fg); font-weight: 600; }
+.split { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 16px; margin-top: 12px; align-items: center; }
+@media (max-width: 640px) { .split { grid-template-columns: 1fr; } }
+.split .fig { height: 340px; }
+.sheet + .sheet { margin-top: 28px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 </head>
@@ -189,6 +193,86 @@ figcaption b { color: var(--fg); font-weight: 600; }
     <p class="tools"><b>Tools:</b> SolidWorks · MTS TestWare · ISO 10328:2016 testing · Prototyping</p>
   </article>
 </div>
+
+<div class="sheet" id="emg">
+  <header class="site-head">
+    <div class="name-block">
+      <h1 class="name">Dylan Porter</h1>
+      <p class="tagline">Biomedical Engineering at Messiah University</p>
+    </div>
+    <div class="contact" aria-label="Contact information">
+      <span><i>@</i>dyl05@comcast.net</span>
+      <span><i>in</i><a href="https://www.linkedin.com/in/dylan-porter-378272352">linkedin.com/in/dylan-porter-378272352</a></span>
+      <span><i>ph</i>(717) 875-8123</span>
+    </div>
+  </header>
+
+  <article>
+    <div class="banner">
+      <h1>EMG Cursor Control <span>· Wearable Biosensor</span></h1>
+      <div class="logos" aria-label="Institution">
+        <span><img src="img/logo-messiah.png" alt="Messiah University"></span>
+      </div>
+    </div>
+    <p class="meta"><b>Biomedical Instrumentation course project</b> · Team of 4 · Fall 2025 · My role: head of mechanical design and hardware integration</p>
+
+    <div class="row r3">
+      <figure>
+        <div class="fig"><img src="img/emg-worn.jpg" alt="The EMG device worn as a necklace, with electrode leads running up to the neck"></div>
+        <figcaption><b>Worn as a necklace</b> with leads to the neck electrodes</figcaption>
+      </figure>
+      <figure>
+        <div class="fig"><img src="img/emg-pcb.jpg" alt="Soldered circuit board and microprocessor inside the open housing"></div>
+        <figcaption><b>Circuit I soldered</b> inside the housing</figcaption>
+      </figure>
+      <figure>
+        <div class="fig"><img src="img/emg-circuit.png" alt="Wiring diagram of the three EMG sensors, microprocessor, battery, button and LED"></div>
+        <figcaption><b>Wiring diagram</b> for three EMG sensors, battery and controls</figcaption>
+      </figure>
+    </div>
+
+    <div class="cols">
+      <div class="col">
+        <h3>What?</h3>
+        <ul>
+          <li>Build a <strong>wearable</strong> that turns three neck and jaw <strong>muscle signals</strong> into wireless cursor control</li>
+          <li>Help people with spinal cord injuries use a computer, for under <strong>$300</strong></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>How?</h3>
+        <ul>
+          <li>Designed the <strong>housing</strong> in <strong>SolidWorks</strong> to hold and protect all components</li>
+          <li>Helped design the <strong>circuit</strong>, then <strong>soldered</strong> and assembled the device</li>
+          <li>Researched, tested and analyzed results with the team</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Results</h3>
+        <ul>
+          <li>Connects by Bluetooth and controls the cursor with <strong>4-direction movement, clicks and scroll</strong></li>
+          <li>Task time: <strong>20 s</strong> on a touchpad, <strong>4 min</strong> first use, <strong>98 s</strong> with slight practice</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="band">Housing design</div>
+    <div class="split">
+      <figure>
+        <div class="fig"><img src="img/emg-housing.png" alt="Annotated SolidWorks views of the housing: sliding lid, snap feature, electrode lead slot, strain relief, necklace hole, buttons, LED, battery, PCB and microprocessor"></div>
+      </figure>
+      <ul class="rig-text">
+        <li>About 7 × 5 × 3.5 cm, worn like a necklace</li>
+        <li>Sliding lid with snap tab for easy debugging</li>
+        <li>Strain relief and a lead slot protect the wiring</li>
+        <li>Holes for the power button, calibration button and LED</li>
+      </ul>
+    </div>
+
+    <p class="tools"><b>Tools:</b> SolidWorks · Circuit design · Soldering and assembly · Seeed XIAO nRF52840 · Surface EMG</p>
+  </article>
+</div>
+
 
 </body>
 </html>
