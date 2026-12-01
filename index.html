@@ -99,6 +99,7 @@ figcaption b { color: var(--fg); font-weight: 600; }
 .split { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 16px; margin-top: 12px; align-items: center; }
 @media (max-width: 640px) { .split { grid-template-columns: 1fr; } }
 .split .fig { height: 340px; }
+.row.big .fig { height: 250px; }
 .sheet + .sheet { margin-top: 28px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
@@ -216,7 +217,7 @@ figcaption b { color: var(--fg); font-weight: 600; }
     </div>
     <p class="meta"><b>Biomedical Instrumentation course project</b> · Team of 4 · Fall 2025 · My role: head of mechanical design and hardware integration</p>
 
-    <div class="row r3">
+    <div class="row r3 big">
       <figure>
         <div class="fig"><img src="img/emg-worn.jpg" alt="The EMG device worn as a necklace, with electrode leads running up to the neck"></div>
         <figcaption><b>Worn as a necklace</b> with leads to the neck and jaw electrodes</figcaption>
